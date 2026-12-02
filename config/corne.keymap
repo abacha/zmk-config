@@ -21,7 +21,7 @@
             display-name = "NORMAL";
             bindings = <
 &kp ESC        &kp Q  &kp W  &kp E     &kp R             &kp T        &kp Y        &kp U          &kp I      &kp O    &kp P     &kp BSPC
-&mt LSHFT TAB  &kp A  &kp S  &kp D     &lt 2 F           &kp G        &kp H        &kp J          &kp K      &kp L    &kp SEMI  &mt RSHFT SQT
+&mt LSHFT TAB  &kp A  &kp S  &kp D     &lt 2 F           &kp G        &kp H        &lt 1 J        &kp K      &kp L    &kp SEMI  &mt RSHFT SQT
 &kp LCTRL      &kp Z  &kp X  &kp C     &kp V             &kp B        &kp N        &kp M          &kp COMMA  &kp DOT  &kp FSLH  &kp BSLH
                              &kp LWIN  &mt LEFT_ALT TAB  &lt 1 RET    &lt 2 SPACE  &mt RCTRL DEL  &kp RWIN
             >;
@@ -40,10 +40,10 @@
         raise_layer {
             display-name = "RAISE";
             bindings = <
-&kp LA(NUMBER_1)  &kp GRAVE  &kp PRCNT  &kp PIPE          &kp AMPS          &kp EQUAL        &kp NUMBER_7  &kp N8  &kp N9        &kp F1  &kp F2  &kp F3
-&kp LA(N2)        &kp EXCL   &kp AT     &kp HASH          &kp DLLR          &kp LS(DOT)      &kp N4        &kp N5  &kp NUMBER_6  &kp F4  &kp F5  &kp F6
-&kp LA(NUMBER_3)  &kp CARET  &kp ASTRK  &kp LS(MINUS)     &kp LS(EQUAL)     &kp MINUS        &kp N1        &kp N2  &kp N3        &kp F7  &kp F8  &kp F9
-                                        &mt LEFT_WIN F10  &mt LEFT_ALT F11  &mt LCTRL F12    &kp F20       &kp N0  &kp F12
+&kp NUMBER_1  &kp GRAVE  &kp PRCNT  &kp PIPE          &kp AMPS          &kp EQUAL        &kp NUMBER_7  &kp N8  &kp N9        &kp F1  &kp F2  &kp F3
+&kp N2        &kp EXCL   &kp AT     &kp HASH          &kp DLLR          &kp LS(DOT)      &kp N4        &kp N5  &kp NUMBER_6  &kp F4  &kp F5  &kp F6
+&kp NUMBER_3  &kp CARET  &kp ASTRK  &kp LS(MINUS)     &kp LS(EQUAL)     &kp MINUS        &kp N1        &kp N2  &kp N3        &kp F7  &kp F8  &kp F9
+                                    &mt LEFT_WIN F10  &mt LEFT_ALT F11  &mt LCTRL F12    &kp F20       &kp N0  &kp F12
             >;
         };
 
