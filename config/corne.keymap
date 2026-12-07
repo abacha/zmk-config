@@ -20,10 +20,10 @@
         default_layer {
             display-name = "NORMAL";
             bindings = <
-&kp ESC        &kp Q  &kp W  &kp E     &kp R             &kp T        &kp Y        &kp U          &kp I      &kp O    &kp P     &kp BSPC
-&mt LSHFT TAB  &kp A  &kp S  &kp D     &lt 2 F           &kp G        &kp H        &lt 1 J        &kp K      &kp L    &kp SEMI  &mt RSHFT SQT
-&kp LCTRL      &kp Z  &kp X  &kp C     &kp V             &kp B        &kp N        &kp M          &kp COMMA  &kp DOT  &kp FSLH  &kp BSLH
-                             &kp LWIN  &mt LEFT_ALT TAB  &lt 1 RET    &lt 2 SPACE  &mt RCTRL DEL  &kp RWIN
+&kp ESC        &kp Q  &kp W  &kp E     &kp R             &kp T        &kp Y        &kp U          &kp I          &kp O    &kp P     &kp BSPC
+&mt LSHFT TAB  &kp A  &kp S  &kp D     &lt 2 F           &kp G        &kp H        &lt 1 J        &kp K          &kp L    &kp SEMI  &mt RSHFT SQT
+&kp LCTRL      &kp Z  &kp X  &kp C     &kp V             &kp B        &kp N        &kp M          &kp COMMA      &kp DOT  &kp FSLH  &kp BSLH
+                             &kp LWIN  &mt LEFT_ALT TAB  &lt 1 RET    &lt 2 SPACE  &mt RCTRL DEL  &kp RIGHT_ALT
             >;
         };
 
