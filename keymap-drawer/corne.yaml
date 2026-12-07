@@ -98,7 +98,7 @@ layers:
     h: RAISE
   - t: DEL
     h: RCTRL
-  - RIGHT ALT
+  - RWIN
   LOWER:
   - ▽
   - ▽
