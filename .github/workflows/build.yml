@@ -1,11 +1,62 @@
 on: [push, pull_request, workflow_dispatch]
 
+env:
+  KEYBOARD: corne
+  LAYER_ORDER: "RAISE NORMAL LOWER"
+
 jobs:
   build:
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3.0
 
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install tooling
+        run: |
+          pipx install keymap-drawer
+          pipx install west
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+
+      - name: Fetch west modules
+        run: |
+          west init -l config
+          west config --local manifest.project-filter " -zmk,-zephyr"
+          west update --fetch-opt=--filter=tree:0
+
+      - name: Parse keymap
+        run: |
+          mkdir -p out
+          keymap -c keymap-drawer/config.yaml parse -z config/$KEYBOARD.keymap > out/$KEYBOARD.yaml
+
+      - name: Reorder layers
+        run: |
+          "$(pipx environment --value PIPX_LOCAL_VENVS)/keymap-drawer/bin/python" - <<'EOF'
+          import os, yaml
+          path = os.path.join("out", os.environ["KEYBOARD"] + ".yaml")
+          order = os.environ["LAYER_ORDER"].split()
+          data = yaml.safe_load(open(path))
+          missing = set(data["layers"]) ^ set(order)
+          if missing:
+              raise SystemExit(f"LAYER_ORDER does not match parsed layers: {sorted(missing)}")
+          data["layers"] = {name: data["layers"][name] for name in order}
+          yaml.safe_dump(data, open(path, "w"), sort_keys=False, allow_unicode=True)
+          EOF
+
+      - name: Draw PNG
+        run: |
+          keymap -c keymap-drawer/config.yaml draw out/$KEYBOARD.yaml > out/$KEYBOARD.svg
+          rsvg-convert --background-color white --zoom 2 out/$KEYBOARD.svg -o out/$KEYBOARD.png
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: keymap
+          path: out/${{ env.KEYBOARD }}.png
+
   release:
-    needs: build
+    needs: [build, draw]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -15,11 +66,15 @@ jobs:
         with:
           name: firmware
           path: firmware
+      - uses: actions/download-artifact@v4
+        with:
+          name: keymap
+          path: keymap
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           tag="build-${GITHUB_SHA::7}"
-          ls firmware/*.uf2
-          gh release create "$tag" firmware/*.uf2 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$tag" --notes "Firmware built from $GITHUB_SHA"
+          ls firmware/*.uf2 keymap/*.png
+          gh release create "$tag" firmware/*.uf2 keymap/*.png --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$tag" --notes "Firmware built from $GITHUB_SHA"

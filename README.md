@@ -22,4 +22,4 @@ Flashing the keyboard is manual: double-tap reset on a half and copy its `.uf2` 
 
 ## Layer cheatsheet
 
-The `draw` workflow renders `keymap-drawer/corne.svg` from the keymap on every change to it.
+The `draw` job in `build.yml` renders the keymap to `corne.png` and attaches it to each release.
