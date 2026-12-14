@@ -106,7 +106,7 @@ layers:
   - BT 1
   - MUTE
   - PLAY PAUSE
-  - PAGE UP
+  - PG UP
   - HOME
   - UP
   - END
@@ -118,7 +118,7 @@ layers:
   - LALT
   - PREVIOUS
   - NEXT
-  - PAGE DOWN
+  - PG DN
   - t: LEFT
     type: held
   - DOWN
